@@ -1,0 +1,23 @@
+Observable.just(1,2,3).subscribe(new Observer<Integer>() {
+            public void onSubscribe(Disposable disposable) {
+
+            }
+
+            public void onNext(Integer integer) {
+                System.out.println(integer);
+            }
+
+            public void onError(Throwable throwable) {
+
+            }
+
+            public void onComplete() {
+
+            }
+        });
+
+输出结果：
+* 1
+* 2
+* 3
+* onComplete

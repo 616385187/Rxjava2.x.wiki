@@ -1,4 +1,4 @@
-````Observable.defer(new Callable<ObservableSource<Integer>>() {
+Observable.defer(new Callable<ObservableSource<Integer>>() {
             public ObservableSource<Integer> call() throws Exception {
                 return Observable.just(1, 2, 3).distinct();
             }

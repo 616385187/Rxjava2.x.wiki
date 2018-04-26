@@ -1,0 +1,19 @@
+Observable.never().subscribe(new Observer<Object>() {
+            public void onSubscribe(Disposable disposable) {
+                System.out.println("onSubscribe");
+            }
+
+            public void onNext(Object o) {
+                System.out.println(o);
+            }
+
+            public void onError(Throwable throwable) {
+
+            }
+
+            public void onComplete() {
+                System.out.println("hello rxjava2");
+            }
+        });
+输出结果：
+* onSubscribe

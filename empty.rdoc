@@ -15,5 +15,6 @@ Observable.empty().subscribe(new Observer<Object>() {
                 System.out.print("hello rxjava2");
             }
         });
+    
 输出结果：
 * hello rxjava2

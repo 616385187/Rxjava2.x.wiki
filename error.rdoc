@@ -1,0 +1,20 @@
+Observable.error(new Throwable()).subscribe(new Observer<Object>() {
+            public void onSubscribe(Disposable disposable) {
+                System.out.println("onSubscribe");
+            }
+
+            public void onNext(Object o) {
+                System.out.print(o.toString());
+            }
+
+            public void onError(Throwable throwable) {
+                System.out.println("error");
+            }
+
+            public void onComplete() {
+                System.out.print("hello rxjava2");
+            }
+        });
+输出结果：
+* onSubscribe
+* error

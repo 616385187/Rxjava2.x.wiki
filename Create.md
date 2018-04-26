@@ -1,4 +1,4 @@
-`Observable.create(new ObservableOnSubscribe<String>() {
+    ``Observable.create(new ObservableOnSubscribe<String>() {
             public void subscribe(ObservableEmitter<String> observableEmitter) {
                 for (int i =0;i<3;i++){
                     observableEmitter.onNext(i+"");
@@ -21,7 +21,7 @@
             public void onComplete() {
                 System.out.println("hello rxjava2");
             }
-        });`
+        });
 输出结果：
 * 0
 * 1

@@ -1,0 +1,32 @@
+Observable.just(1).repeatWhen(new Function<Observable<Object>, ObservableSource<?>>() {
+            public ObservableSource<?> apply(Observable<Object> objectObservable) throws Exception {
+                return objectObservable.just(1,2,3).delay(1,TimeUnit.SECONDS,trampoline());
+            }
+        }).subscribe(new Observer<Integer>() {
+            public void onSubscribe(Disposable disposable) {
+                System.out.println("onSubscribe_time:"+System.currentTimeMillis());
+            }
+
+            public void onNext(Integer integer) {
+                System.out.println("onNext:"+integer);
+                System.out.println("onNext_time:"+System.currentTimeMillis());
+
+            }
+
+            public void onError(Throwable throwable) {
+
+            }
+
+            public void onComplete() {
+
+            }
+        });
+
+输出结果：
+* onSubscribe_time:1525662209889
+* onNext:1
+* onNext_time:1525662210892
+* onNext:1
+* onNext_time:1525662211893
+* onNext:1
+* onNext_time:1525662212893

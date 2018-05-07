@@ -1,0 +1,41 @@
+Observable.just(10,2,3,4,5,6).scan(new BiFunction<Integer, Integer, Integer>() {
+            public Integer apply(Integer integer, Integer integer2) throws Exception {
+                System.out.println("a="+integer);
+                System.out.println("b="+integer2);
+                return integer+integer2;
+            }
+        }).subscribe(new Observer<Integer>() {
+            public void onSubscribe(Disposable disposable) {
+
+            }
+
+            public void onNext(Integer integer) {
+                System.out.println("onNext"+integer);
+            }
+
+            public void onError(Throwable throwable) {
+
+            }
+
+            public void onComplete() {
+                System.out.println("hello rxjava2");
+            }
+        });
+* 输出结果：
+* onNext10
+* a=10
+* b=2
+* onNext12
+* a=12
+* b=3
+* onNext15
+* a=15
+* b=4
+* onNext19
+* a=19
+* b=5
+* onNext24
+* a=24
+* b=6
+* onNext30
+* hello rxjava2
